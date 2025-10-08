@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Public API - Ruhul Islam</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+                Arial;
+            line-height: 1.6;
+            padding: 24px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #111;
+            color: #eee;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+        }
+
+        .box {
+            max-width: 900px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>Public API - Ruhul Islam (Read Only)</h1>
+        <p>
+            Semua endpoint selain <code>/</code> wajib memiliki header
+            <code>RIAB_KEY</code>.
+        </p>
+        <h3>Endpoints</h3>
+        <ul>
+            <li><code>GET /provinces</code></li>
+            <li><code>GET /provinces/:id</code></li>
+            <li><code>GET /cities?province_id=</code></li>
+            <li><code>GET /districts?city_id=</code></li>
+            <li><code>GET /villages?district_id=</code></li>
+            <li><code>GET /master_alqurans</code></li>
+            <li>
+                <code>GET /master_juzs</code> (return all juz dengan struktur detail)
+            </li>
+            <li><code>GET /master_juzs/:juz_number</code></li>
+            <li>
+                <code>GET /master_sekolah?npsn=... OR ?nama=...</code> (min 3 chars)
+            </li>
+            <li>
+                <code>GET /master_sekolah?nama=negeri&kab=1101</code>
+            </li>
+            <li>
+                <code>GET /master_sekolah?nama=sma&status=Swasta/Negeri</code>
+            </li>
+        </ul>
+
+        <h3>Contoh curl (ganti RIAB_KEY dengan key hari ini)</h3>
+        <pre>RIAB_KEY = md5( bcrypt( tanggal_hari_ini + "secret text dari admin" ) )</pre>
+        <pre>
+curl -H "RIAB_KEY: your_key_here" "http://localhost:3000/provinces"</pre>
+
+        <h3>Notes</h3>
+        <ul>
+            <li>
+                Key harian di-generate berdasarkan format <code>YYYY-MM-DD</code> +
+                secret text dari admin.
+            </li>
+        </ul>
+
+        <hr />
+        <p>Developed by Ruhul Islam - 2025</p>
+    </div>
+</body>
+
+</html>

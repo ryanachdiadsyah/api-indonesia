@@ -2,6 +2,7 @@ const express = require("express");
 const db = require("./db");
 const cors = require("cors");
 const verifyRiabKey = require("./middleware/authKey");
+const path = require("path");
 
 const app = express();
 const port = 3000;
@@ -9,8 +10,6 @@ const port = 3000;
 app.use(cors()); // ✅ aktifkan CORS
 app.use(express.json());
 
-// ✅ middleware global untuk semua endpoint API
-app.use(verifyRiabKey);
 
 
 let hasFulltext = false;
@@ -28,12 +27,14 @@ let hasFulltext = false;
 	}
 })();
 
+
 // Root exlude from middleware
 app.get("/", (req, res) => {
-	res.json({
-		message: "Public API - Read Only"
-	});
+	res.sendFile(path.join(__dirname, "public", "index.html"));
 });
+
+// ✅ middleware global untuk semua endpoint API
+app.use(verifyRiabKey);
 
 // ------------------------------
 // Wilayah
